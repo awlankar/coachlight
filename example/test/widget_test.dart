@@ -5,8 +5,9 @@ import 'package:coachlight_example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('tour starts, skips the missing step and can be skipped',
-      (WidgetTester tester) async {
+  testWidgets('tour starts, skips the missing step and can be skipped', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const ExampleApp());
     await tester.pumpAndSettle();
 

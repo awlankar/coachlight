@@ -32,7 +32,8 @@ enum CoachResult {
 /// Shows spotlight tours over the current screen.
 abstract final class CoachTour {
   /// Whether at least one of [steps] points at a widget that is laid out.
-  static bool anyVisible(List<CoachStep> steps) => steps.any((s) => _boxOf(s) != null);
+  static bool anyVisible(List<CoachStep> steps) =>
+      steps.any((s) => _boxOf(s) != null);
 
   /// Shows [steps] one after another and completes when the tour closes.
   ///
@@ -63,7 +64,8 @@ abstract final class CoachTour {
       reduceMotion: MediaQuery.maybeOf(context)?.disableAnimations ?? false,
     );
     // Completes however the tour ends, even if the navigator itself goes away.
-    unawaited(Navigator.of(context).push<CoachResult>(route).then(route.finish));
+    unawaited(
+        Navigator.of(context).push<CoachResult>(route).then(route.finish));
     return route.result.future;
   }
 
@@ -83,8 +85,8 @@ abstract final class CoachTour {
     // The widget may have gone away while the memory was read, or no target is
     // laid out yet. In both cases the tour is not marked as seen.
     if (!context.mounted || !anyVisible(steps)) return null;
-    final result =
-        await show(context, steps: steps, labels: labels, style: style, onStep: onStep);
+    final result = await show(context,
+        steps: steps, labels: labels, style: style, onStep: onStep);
     // Mark it as seen however the tour ended (done, skipped or dismissed).
     await memory.markSeen(id);
     return result;
@@ -134,7 +136,8 @@ class _CoachRoute extends PopupRoute<CoachResult> {
   String? get barrierLabel => labels.dismiss;
 
   @override
-  Duration get transitionDuration => reduceMotion ? Duration.zero : style.duration;
+  Duration get transitionDuration =>
+      reduceMotion ? Duration.zero : style.duration;
 
   @override
   Widget buildPage(BuildContext context, Animation<double> animation,
@@ -144,7 +147,9 @@ class _CoachRoute extends PopupRoute<CoachResult> {
   @override
   Widget buildTransitions(BuildContext context, Animation<double> animation,
           Animation<double> secondaryAnimation, Widget child) =>
-      FadeTransition(opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut), child: child);
+      FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+          child: child);
 }
 
 /// The page of the route: shade, cut-out, arrow and card.
@@ -162,7 +167,8 @@ class _CoachOverlay extends StatefulWidget {
 class _CoachOverlayState extends State<_CoachOverlay>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   // Drives the cut-out from its old rectangle to the new one.
-  late final AnimationController _move = AnimationController(vsync: this, duration: _duration);
+  late final AnimationController _move =
+      AnimationController(vsync: this, duration: _duration);
   // Index of the current step; -1 until the first step is ready.
   int _index = -1;
   // Cut-out rectangles (in this overlay's coordinates) the animation runs between.
@@ -174,7 +180,8 @@ class _CoachOverlayState extends State<_CoachOverlay>
   bool _closing = false;
 
   List<CoachStep> get _steps => widget.route.steps;
-  Duration get _duration => widget.route.reduceMotion ? Duration.zero : widget.route.style.duration;
+  Duration get _duration =>
+      widget.route.reduceMotion ? Duration.zero : widget.route.style.duration;
 
   // The cut-out rectangle at the current point of the animation.
   Rect? get _hole {
@@ -326,12 +333,14 @@ class _CoachOverlayState extends State<_CoachOverlay>
                 key: ValueKey<int>(_index),
                 tween: Tween(begin: 0, end: 1),
                 duration: _duration,
-                builder: (context, t, child) => Opacity(opacity: t, child: child),
+                builder: (context, t, child) =>
+                    Opacity(opacity: t, child: child),
                 // Places the card and the arrow next to the cut-out (see _CardLayout).
                 child: CustomMultiChildLayout(
                   delegate: _CardLayout(
                     target: hole,
-                    safe: MediaQuery.maybeOf(context)?.padding ?? EdgeInsets.zero,
+                    safe:
+                        MediaQuery.maybeOf(context)?.padding ?? EdgeInsets.zero,
                     style: style,
                   ),
                   children: [
@@ -389,7 +398,8 @@ class _CoachOverlayState extends State<_CoachOverlay>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(end: CoachDefaults.textEndPadding),
+                  padding: const EdgeInsetsDirectional.only(
+                      end: CoachDefaults.textEndPadding),
                   child: Text(step.title,
                       style: style.titleStyle ??
                           TextStyle(
@@ -400,7 +410,8 @@ class _CoachOverlayState extends State<_CoachOverlay>
                 if (step.body.isNotEmpty) ...[
                   const SizedBox(height: CoachDefaults.titleGap),
                   Padding(
-                    padding: const EdgeInsetsDirectional.only(end: CoachDefaults.textEndPadding),
+                    padding: const EdgeInsetsDirectional.only(
+                        end: CoachDefaults.textEndPadding),
                     child: Text(step.body, style: style.bodyStyle),
                   ),
                 ],
@@ -475,8 +486,10 @@ class _Palette {
     return _Palette(
       surface: style.cardColor ??
           (dark ? CoachDefaults.darkSurface : CoachDefaults.lightSurface),
-      text: style.textColor ?? (dark ? CoachDefaults.darkText : CoachDefaults.lightText),
-      muted: style.mutedColor ?? (dark ? CoachDefaults.darkMuted : CoachDefaults.lightMuted),
+      text: style.textColor ??
+          (dark ? CoachDefaults.darkText : CoachDefaults.lightText),
+      muted: style.mutedColor ??
+          (dark ? CoachDefaults.darkMuted : CoachDefaults.lightMuted),
       accent: accent,
       onAccent: accent.computeLuminance() > 0.5
           ? CoachDefaults.onDarkAccent
@@ -552,7 +565,8 @@ class _CoachButtonState extends State<_CoachButton> {
                 color: widget.background,
                 borderRadius: BorderRadius.circular(widget.style.buttonRadius),
                 border: Border.all(
-                  color: _focused ? widget.focusColor : CoachDefaults.transparent,
+                  color:
+                      _focused ? widget.focusColor : CoachDefaults.transparent,
                   width: widget.style.focusRingWidth,
                 ),
               ),
@@ -610,7 +624,8 @@ class _CardLayout extends MultiChildLayoutDelegate {
     // Prefer below; use above only when it has more room.
     final putBelow = below >= above;
     // Never smaller than a minimum so the card stays usable.
-    final maxHeight = math.max(CoachDefaults.minCardHeight, putBelow ? below : above);
+    final maxHeight =
+        math.max(CoachDefaults.minCardHeight, putBelow ? below : above);
     final maxWidth = math.max(0.0, math.min(style.cardMaxWidth, area.width));
 
     // Lay the card out within the chosen space; its size is needed to position it.
@@ -620,13 +635,17 @@ class _CardLayout extends MultiChildLayoutDelegate {
     final x = _clamp(target.center.dx - card.width / 2, area.left,
         math.max(area.left, area.right - card.width));
     // Ideal top edge: just below or just above the cut-out, one gap away.
-    final wanted = putBelow ? target.bottom + style.gap : target.top - style.gap - card.height;
+    final wanted = putBelow
+        ? target.bottom + style.gap
+        : target.top - style.gap - card.height;
     // Clamp vertically so the card never leaves the screen.
-    final y = _clamp(wanted, area.top, math.max(area.top, area.bottom - card.height));
+    final y =
+        _clamp(wanted, area.top, math.max(area.top, area.bottom - card.height));
     positionChild(_Slot.card, Offset(x, y));
 
     // The arrow is a small rotated square half-hidden behind the card edge.
-    layoutChild(_Slot.arrow, BoxConstraints.tight(Size.square(style.arrowSize)));
+    layoutChild(
+        _Slot.arrow, BoxConstraints.tight(Size.square(style.arrowSize)));
     final r = style.cardRadius;
     // Keep the arrow within the card's straight edge, away from the rounded corners.
     final ax = _clamp(target.center.dx - style.arrowSize / 2, x + r,
@@ -637,7 +656,11 @@ class _CardLayout extends MultiChildLayoutDelegate {
     positionChild(
         _Slot.arrow,
         adjacent
-            ? Offset(ax, putBelow ? y - style.arrowSize / 2 : y + card.height - style.arrowSize / 2)
+            ? Offset(
+                ax,
+                putBelow
+                    ? y - style.arrowSize / 2
+                    : y + card.height - style.arrowSize / 2)
             : CoachDefaults.offscreen);
   }
 
@@ -684,10 +707,10 @@ class _ShadePainter extends CustomPainter {
     final h = hole;
     if (h == null) return null;
     return switch (shape) {
-      CoachShape.circle =>
-        Path()..addOval(Rect.fromCircle(center: h.center, radius: h.longestSide / 2)),
-      CoachShape.rectangle =>
-        Path()..addRRect(RRect.fromRectAndRadius(h, Radius.circular(radius))),
+      CoachShape.circle => Path()
+        ..addOval(Rect.fromCircle(center: h.center, radius: h.longestSide / 2)),
+      CoachShape.rectangle => Path()
+        ..addRRect(RRect.fromRectAndRadius(h, Radius.circular(radius))),
     };
   }
 
@@ -714,5 +737,8 @@ class _ShadePainter extends CustomPainter {
   @override
   // Repaint only when something that affects the drawing changed.
   bool shouldRepaint(_ShadePainter old) =>
-      old.hole != hole || old.shape != shape || old.radius != radius || old.style != style;
+      old.hole != hole ||
+      old.shape != shape ||
+      old.radius != radius ||
+      old.style != style;
 }

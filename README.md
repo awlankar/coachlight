@@ -62,7 +62,7 @@ Or add it directly to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  coachlight: ^0.2.0
+  coachlight: ^0.2.1
 ```
 
 ## Try the example

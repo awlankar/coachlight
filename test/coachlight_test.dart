@@ -178,8 +178,9 @@ void main() {
 
   // Decoration of the card: the nearest DecoratedBox around the title text.
   BoxDecoration cardDecoration(WidgetTester t) {
-    final box = t.widget<DecoratedBox>(
-        find.ancestor(of: find.text('First'), matching: find.byType(DecoratedBox)).first);
+    final box = t.widget<DecoratedBox>(find
+        .ancestor(of: find.text('First'), matching: find.byType(DecoratedBox))
+        .first);
     return box.decoration as BoxDecoration;
   }
 
@@ -209,12 +210,14 @@ void main() {
     expect(t.widget<Text>(find.text('First')).style?.color, accent);
     expect(t.widget<Text>(find.text('1 of 2')).style?.color, muted);
     // Body text inherits the base text colour set on the card.
-    final base = t.widget<DefaultTextStyle>(
-        find.ancestor(of: find.text('One'), matching: find.byType(DefaultTextStyle)).first);
+    final base = t.widget<DefaultTextStyle>(find
+        .ancestor(of: find.text('One'), matching: find.byType(DefaultTextStyle))
+        .first);
     expect(base.style.color, text);
     // The button honours the minimum size.
-    final button = t.getSize(
-        find.ancestor(of: find.text('Next'), matching: find.byType(GestureDetector)).first);
+    final button = t.getSize(find
+        .ancestor(of: find.text('Next'), matching: find.byType(GestureDetector))
+        .first);
     expect(button.width, greaterThanOrEqualTo(120));
     expect(button.height, greaterThanOrEqualTo(60));
   });
@@ -224,17 +227,20 @@ void main() {
     CoachTour.show(ctx, steps: steps());
     await t.pumpAndSettle();
     expect(cardDecoration(t).color, CoachDefaults.lightSurface);
-    expect(t.widget<Text>(find.text('First')).style?.color, CoachDefaults.lightAccent);
+    expect(t.widget<Text>(find.text('First')).style?.color,
+        CoachDefaults.lightAccent);
   });
 
-  testWidgets('dark platform brightness switches to the dark defaults', (t) async {
+  testWidgets('dark platform brightness switches to the dark defaults',
+      (t) async {
     t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
     await host(t);
     CoachTour.show(ctx, steps: steps());
     await t.pumpAndSettle();
     expect(cardDecoration(t).color, CoachDefaults.darkSurface);
-    expect(t.widget<Text>(find.text('First')).style?.color, CoachDefaults.darkAccent);
+    expect(t.widget<Text>(find.text('First')).style?.color,
+        CoachDefaults.darkAccent);
   });
 
   testWidgets('a custom card colour wins over the dark default', (t) async {
@@ -279,8 +285,9 @@ void main() {
     await host(t);
     CoachTour.show(ctx, steps: steps());
     await t.pumpAndSettle();
-    final card = t.getRect(
-        find.ancestor(of: find.text('First'), matching: find.byType(DecoratedBox)).first);
+    final card = t.getRect(find
+        .ancestor(of: find.text('First'), matching: find.byType(DecoratedBox))
+        .first);
     expect(card.left, greaterThanOrEqualTo(0));
     expect(card.right, lessThanOrEqualTo(360));
     expect(card.top, greaterThanOrEqualTo(0));

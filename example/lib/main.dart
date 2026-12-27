@@ -46,25 +46,26 @@ class _ExampleAppState extends State<ExampleApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'coachlight example',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo),
-        darkTheme: ThemeData(
-            colorSchemeSeed: Colors.indigo,
-            brightness: Brightness.dark),
-        themeMode: _dark ? ThemeMode.dark : ThemeMode.light,
-        // Wrapping the Navigator means the tour card is mirrored too.
-        builder: (context, child) => Directionality(
-          textDirection: _rtl ? TextDirection.rtl : TextDirection.ltr,
-          child: child!,
-        ),
-        home: ExamplePage(
-          dark: _dark,
-          rtl: _rtl,
-          onDark: (value) => setState(() => _dark = value),
-          onRtl: (value) => setState(() => _rtl = value),
-        ),
-      );
+    title: 'coachlight example',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: Colors.indigo),
+    darkTheme: ThemeData(
+      colorSchemeSeed: Colors.indigo,
+      brightness: Brightness.dark,
+    ),
+    themeMode: _dark ? ThemeMode.dark : ThemeMode.light,
+    // Wrapping the Navigator means the tour card is mirrored too.
+    builder: (context, child) => Directionality(
+      textDirection: _rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: child!,
+    ),
+    home: ExamplePage(
+      dark: _dark,
+      rtl: _rtl,
+      onDark: (value) => setState(() => _dark = value),
+      onRtl: (value) => setState(() => _rtl = value),
+    ),
+  );
 }
 
 /// The demo screen: an options card, a few controls and a long list.
@@ -123,41 +124,43 @@ class _ExamplePageState extends State<ExamplePage> {
   // --- tour configuration -------------------------------------------------
 
   List<CoachStep> _steps() => [
-        CoachStep(
-          target: _search,
-          title: _spanish ? 'Buscar' : 'Find things',
-          body: _spanish ? 'Escribe para filtrar.' : 'Type here to filter the list.',
-        ),
-        CoachStep(
-          target: _options,
-          title: _spanish ? 'Opciones' : 'Try the options',
-          body: _spanish
-              ? 'Cambia idioma, tema, dirección y estilo.'
-              : 'Change language, theme, direction and style, then replay.',
-          // Roomier cut-out and softer corners than the default.
-          padding: const EdgeInsets.all(10),
-          radius: 20,
-        ),
-        CoachStep(
-          target: _star,
-          title: _spanish ? 'Favorito' : 'Scrolled into view',
-          body: _spanish
-              ? 'Este elemento estaba fuera de la pantalla.'
-              : 'This item was off screen; the tour scrolled to it.',
-          // A circle suits a small icon.
-          shape: CoachShape.circle,
-        ),
-        // Its widget does not exist, so this step is skipped silently.
-        CoachStep(target: _missing, title: 'Never shown'),
-        CoachStep(
-          target: _add,
-          title: _spanish ? 'Añadir' : 'Last step',
-          body: _spanish
-              ? 'Toca "Entendido" o el botón para terminar.'
-              : 'Tap Got it, or tap the highlighted button, to finish.',
-          shape: CoachShape.circle,
-        ),
-      ];
+    CoachStep(
+      target: _search,
+      title: _spanish ? 'Buscar' : 'Find things',
+      body: _spanish
+          ? 'Escribe para filtrar.'
+          : 'Type here to filter the list.',
+    ),
+    CoachStep(
+      target: _options,
+      title: _spanish ? 'Opciones' : 'Try the options',
+      body: _spanish
+          ? 'Cambia idioma, tema, dirección y estilo.'
+          : 'Change language, theme, direction and style, then replay.',
+      // Roomier cut-out and softer corners than the default.
+      padding: const EdgeInsets.all(10),
+      radius: 20,
+    ),
+    CoachStep(
+      target: _star,
+      title: _spanish ? 'Favorito' : 'Scrolled into view',
+      body: _spanish
+          ? 'Este elemento estaba fuera de la pantalla.'
+          : 'This item was off screen; the tour scrolled to it.',
+      // A circle suits a small icon.
+      shape: CoachShape.circle,
+    ),
+    // Its widget does not exist, so this step is skipped silently.
+    CoachStep(target: _missing, title: 'Never shown'),
+    CoachStep(
+      target: _add,
+      title: _spanish ? 'Añadir' : 'Last step',
+      body: _spanish
+          ? 'Toca "Entendido" o el botón para terminar.'
+          : 'Tap Got it, or tap the highlighted button, to finish.',
+      shape: CoachShape.circle,
+    ),
+  ];
 
   CoachLabels _labels() => _spanish
       ? CoachLabels(
@@ -199,7 +202,10 @@ class _ExamplePageState extends State<ExamplePage> {
           arrowSize: 18,
           duration: Duration(milliseconds: 500),
           titleStyle: TextStyle(
-              fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFFE65100)),
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            color: Color(0xFFE65100),
+          ),
         );
     }
   }
@@ -214,109 +220,137 @@ class _ExamplePageState extends State<ExamplePage> {
     final style = _style();
     // Called whenever a step appears; the index is into [steps].
     void onStep(int index) {
-      if (mounted) setState(() => _status = 'Showing step ${index + 1} of ${steps.length}');
+      if (mounted) {
+        setState(
+          () => _status = 'Showing step ${index + 1} of ${steps.length}',
+        );
+      }
     }
 
     final CoachResult? result;
     if (once) {
-      result = await CoachTour.showOnce(context,
-          id: 'home',
-          memory: _memory,
-          steps: steps,
-          labels: labels,
-          style: style,
-          onStep: onStep);
+      result = await CoachTour.showOnce(
+        context,
+        id: 'home',
+        memory: _memory,
+        steps: steps,
+        labels: labels,
+        style: style,
+        onStep: onStep,
+      );
     } else {
-      result = await CoachTour.show(context,
-          steps: steps, labels: labels, style: style, onStep: onStep);
+      result = await CoachTour.show(
+        context,
+        steps: steps,
+        labels: labels,
+        style: style,
+        onStep: onStep,
+      );
     }
     if (!mounted) return;
-    setState(() => _status = result == null
-        ? 'Already seen, so showOnce showed nothing.'
-        : 'Tour ended: ${result.name}');
+    setState(
+      () => _status = result == null
+          ? 'Already seen, so showOnce showed nothing.'
+          : 'Tour ended: ${result.name}',
+    );
   }
 
   // --- screen -------------------------------------------------------------
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: const Text('coachlight'),
-          actions: [
-            IconButton(
-              tooltip: 'Replay tour',
-              icon: const Icon(Icons.replay),
-              onPressed: () => _run(once: false),
+    appBar: AppBar(
+      title: const Text('coachlight'),
+      actions: [
+        IconButton(
+          tooltip: 'Replay tour',
+          icon: const Icon(Icons.replay),
+          onPressed: () => _run(once: false),
+        ),
+      ],
+    ),
+    floatingActionButton: FloatingActionButton(
+      key: _add,
+      tooltip: 'Add',
+      onPressed: () {},
+      child: const Icon(Icons.add),
+    ),
+    // A plain scroll view builds every child, so the star below exists
+    // even while it is off screen. A lazy ListView would not build it and
+    // the tour would skip that step.
+    body: SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            key: _search,
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search),
+              hintText: _spanish ? 'Buscar' : 'Search',
+              border: const OutlineInputBorder(),
             ),
-          ],
-        ),
-        floatingActionButton: FloatingActionButton(
-          key: _add,
-          tooltip: 'Add',
-          onPressed: () {},
-          child: const Icon(Icons.add),
-        ),
-        // A plain scroll view builds every child, so the star below exists
-        // even while it is off screen. A lazy ListView would not build it and
-        // the tour would skip that step.
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          ),
+          const SizedBox(height: 16),
+          _optionsCard(),
+          const SizedBox(height: 12),
+          Text(_status, style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              TextField(
-                key: _search,
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: _spanish ? 'Buscar' : 'Search',
-                  border: const OutlineInputBorder(),
-                ),
+              FilledButton(
+                onPressed: () => _run(once: false),
+                child: const Text('Show tour'),
               ),
-              const SizedBox(height: 16),
-              _optionsCard(),
-              const SizedBox(height: 12),
-              Text(_status, style: Theme.of(context).textTheme.bodyMedium),
-              const SizedBox(height: 12),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                FilledButton(
-                    onPressed: () => _run(once: false), child: const Text('Show tour')),
-                OutlinedButton(
-                    onPressed: () => _run(once: true),
-                    child: const Text('Show once')),
-                TextButton(
-                  onPressed: () {
-                    _memory.clear();
-                    setState(() => _status = 'Forgotten: "Show once" works again.');
-                  },
-                  child: const Text('Forget seen tours'),
-                ),
-              ]),
-              const Divider(height: 32),
-              Text('A long list: the tour scrolls to the star.',
-                  style: Theme.of(context).textTheme.titleSmall),
-              for (var i = 1; i <= 25; i++)
-                ListTile(
-                  title: Text('Item $i'),
-                  // The 23rd item carries the star the tour points at.
-                  trailing: i == 23
-                      ? Icon(Icons.star, key: _star, color: Colors.amber)
-                      : null,
-                ),
-              // Space so the last item is not hidden by the floating button.
-              const SizedBox(height: 72),
+              OutlinedButton(
+                onPressed: () => _run(once: true),
+                child: const Text('Show once'),
+              ),
+              TextButton(
+                onPressed: () {
+                  _memory.clear();
+                  setState(
+                    () => _status = 'Forgotten: "Show once" works again.',
+                  );
+                },
+                child: const Text('Forget seen tours'),
+              ),
             ],
           ),
-        ),
-      );
+          const Divider(height: 32),
+          Text(
+            'A long list: the tour scrolls to the star.',
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          for (var i = 1; i <= 25; i++)
+            ListTile(
+              title: Text('Item $i'),
+              // The 23rd item carries the star the tour points at.
+              trailing: i == 23
+                  ? Icon(Icons.star, key: _star, color: Colors.amber)
+                  : null,
+            ),
+          // Space so the last item is not hidden by the floating button.
+          const SizedBox(height: 72),
+        ],
+      ),
+    ),
+  );
 
   Widget _optionsCard() => Card(
-        key: _options,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Options', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Wrap(spacing: 8, children: [
+    key: _options,
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Options', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
               for (final preset in StylePreset.values)
                 ChoiceChip(
                   label: Text(switch (preset) {
@@ -327,26 +361,28 @@ class _ExamplePageState extends State<ExamplePage> {
                   selected: _preset == preset,
                   onSelected: (_) => setState(() => _preset = preset),
                 ),
-            ]),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Spanish labels'),
-              value: _spanish,
-              onChanged: (value) => setState(() => _spanish = value),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Dark app theme'),
-              value: widget.dark,
-              onChanged: widget.onDark,
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Right-to-left'),
-              value: widget.rtl,
-              onChanged: widget.onRtl,
-            ),
-          ]),
-        ),
-      );
+            ],
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Spanish labels'),
+            value: _spanish,
+            onChanged: (value) => setState(() => _spanish = value),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Dark app theme'),
+            value: widget.dark,
+            onChanged: widget.onDark,
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Right-to-left'),
+            value: widget.rtl,
+            onChanged: widget.onRtl,
+          ),
+        ],
+      ),
+    ),
+  );
 }

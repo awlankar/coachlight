@@ -1,3 +1,7 @@
+## 0.2.1
+
+- Formatting only: source files now match `dart format`.
+
 ## 0.2.0
 
 - Removed the dependency on `package:flutter/material.dart` (deprecated in Flutter 3.47). The package now uses only `package:flutter/widgets.dart`, so it needs no design library and works on every Flutter and Dart 3 release.
